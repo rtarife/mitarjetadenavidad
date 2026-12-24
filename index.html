@@ -4,97 +4,118 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Feliz Navidad - Flia Tarife Acevedo</title>
-<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: 'Poppins', sans-serif; background: #09090b; color: #f8fafc;
-    min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 15px;
+    font-family: 'Montserrat', sans-serif;
+    background: radial-gradient(circle at top, #102542, #06101f 80%);
+    color: #fff; min-height: 100vh; display: flex; justify-content: center; align-items: center; overflow-x: hidden; padding: 15px;
   }
+  .snow { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+  .flake { position: absolute; top: -10px; background: #fff; border-radius: 50%; opacity: 0.7; animation: fall linear infinite; }
+  @keyframes fall { to { transform: translateY(105vh); } }
   .cover, .card {
-    max-width: 440px; width: 100%; background: #111827; border-radius: 22px;
-    border: 1.5px solid #10b981; box-shadow: 0 0 30px rgba(16,185,129,0.25); padding: 28px 20px; text-align: center;
+    position: relative; z-index: 2; max-width: 440px; width: 100%; border-radius: 20px; text-align: center;
+    background: rgba(12, 28, 54, 0.9); border: 2px solid #d4af37; box-shadow: 0 15px 40px rgba(0,0,0,0.6); padding: 30px 20px;
   }
-  h1, h2 {
-    font-family: 'Pacifico', cursive; font-size: 2.5rem; color: #34d399;
-    text-shadow: 0 0 12px rgba(52,211,153,0.7);
+  .cover h1 { font-family: 'Great Vibes', cursive; font-size: 3rem; color: #f5d76e; margin-bottom: 10px; }
+  .seal {
+    margin: 25px auto; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(circle, #f5d76e, #b8860b);
+    display: flex; align-items: center; justify-content: center; font-size: 2.2rem; cursor: pointer;
+    box-shadow: 0 0 20px rgba(245,215,110,0.6); transition: transform 0.3s;
   }
-  .neon-btn {
-    margin-top: 24px; background: transparent; color: #fde047; border: 2px solid #fde047;
-    padding: 12px 30px; border-radius: 30px; font-size: 1rem; font-weight: 700; cursor: pointer;
-    box-shadow: 0 0 15px rgba(253,224,71,0.4); transition: 0.2s;
-  }
-  .neon-btn:hover { background: #fde047; color: #09090b; }
-  .card { display: none; }
-  .hint { font-size: 0.82rem; color: #9ca3af; margin: 6px 0 12px; }
-  .gifts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 18px; }
+  .seal:hover { transform: scale(1.1); }
+  .card { display: none; animation: fadeIn 0.8s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+  h2 { font-family: 'Great Vibes', cursive; font-size: 2.8rem; color: #f5d76e; margin-bottom: 5px; }
+  .subtitle { font-size: 0.85rem; color: #cbd5e1; margin-bottom: 15px; }
+  .tree-wrap { position: relative; margin: 10px auto; width: 220px; }
+  .star { animation: glow 1.5s infinite alternate; transform-origin: center; }
+  @keyframes glow { from { filter: drop-shadow(0 0 4px #ffd700); } to { filter: drop-shadow(0 0 14px #fff3a0); } }
+  .gifts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 20px; }
   .gift {
-    background: #1f2937; border: 1.5px solid #38bdf8; border-radius: 12px; padding: 10px 4px;
-    cursor: pointer; transition: 0.2s; font-size: 1.7rem; box-shadow: 0 0 10px rgba(56,189,248,0.2);
+    background: linear-gradient(135deg, #1b3b6f, #0d1f3d); border: 1.5px solid #d4af37; border-radius: 12px;
+    padding: 10px 5px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; font-size: 1.8rem;
   }
-  .gift span { display: block; font-size: 0.72rem; color: #fde047; margin-top: 4px; font-weight: 500; }
-  .gift:hover { transform: scale(1.06); box-shadow: 0 0 16px rgba(56,189,248,0.6); }
-  .msg {
-    background: rgba(255,255,255,0.04); border: 1px solid #374151; border-radius: 12px;
-    padding: 14px; font-size: 0.88rem; line-height: 1.6; text-align: left; margin-bottom: 14px; color: #e5e7eb;
+  .gift span { display: block; font-size: 0.72rem; color: #f5d76e; margin-top: 4px; font-weight: 500; }
+  .gift:hover { transform: translateY(-4px); box-shadow: 0 5px 15px rgba(212,175,55,0.4); }
+  .message-box {
+    background: rgba(255,255,255,0.06); border-left: 3px solid #d4af37; padding: 15px; border-radius: 10px;
+    font-size: 0.9rem; line-height: 1.6; color: #e2e8f0; text-align: left; margin-bottom: 15px;
   }
-  .signature {
-    font-family: 'Pacifico', cursive; font-size: 1.55rem; color: #fde047;
-    text-shadow: 0 0 10px rgba(253,224,71,0.5);
+  .signature { font-family: 'Great Vibes', cursive; font-size: 1.9rem; color: #f5d76e; margin-top: 8px; }
+  .modal {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 10;
+    justify-content: center; align-items: center; padding: 20px;
   }
-  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); justify-content: center; align-items: center; padding: 20px; }
-  .modal-box {
-    background: #111827; border: 2px solid #fde047; border-radius: 18px; padding: 24px;
-    max-width: 330px; width: 100%; text-align: center; box-shadow: 0 0 25px rgba(253,224,71,0.3);
+  .modal-content {
+    background: #0f2444; border: 2px solid #d4af37; border-radius: 16px; padding: 25px; max-width: 340px; width: 100%; text-align: center;
   }
-  .modal-box h3 { font-family: 'Pacifico', cursive; font-size: 2rem; color: #34d399; margin-bottom: 10px; }
-  .modal-box p { font-size: 0.92rem; line-height: 1.5; margin-bottom: 18px; }
+  .modal-content h3 { font-family: 'Great Vibes', cursive; font-size: 2.3rem; color: #f5d76e; margin-bottom: 10px; }
+  .modal-content p { font-size: 0.95rem; line-height: 1.5; margin-bottom: 18px; }
+  .btn { background: #d4af37; color: #06101f; border: none; padding: 8px 22px; border-radius: 20px; font-weight: 700; cursor: pointer; }
 </style>
 </head>
 <body>
+<div class="snow" id="snow"></div>
+
 <div class="cover" id="cover">
   <h1>Feliz Navidad</h1>
-  <p style="margin-top:10px; color:#cbd5e1;">Enciende las luces y descubre tu mensaje navideño</p>
-  <button class="neon-btn" onclick="openCard()">Abrir tarjeta ✨</button>
+  <p>Tienes una tarjeta especial llena de luz y buenos deseos.</p>
+  <div class="seal" onclick="openCard()">🎁</div>
+  <p style="font-size:0.85rem; color:#f5d76e;">Toca el sello para abrir tu regalo</p>
 </div>
 
 <div class="card" id="card">
   <h2>¡Feliz Navidad!</h2>
-  <p class="hint">Toca cada regalo iluminado</p>
-  <svg viewBox="0 0 200 210" width="200">
-    <polygon points="100,10 106,25 122,25 109,35 114,50 100,40 86,50 91,35 78,25 94,25" fill="#fde047"/>
-    <polyline points="100,35 55,95 145,95 100,35" fill="none" stroke="#34d399" stroke-width="3"/>
-    <polyline points="100,70 40,140 160,140 100,70" fill="none" stroke="#10b981" stroke-width="3"/>
-    <polyline points="100,108 26,182 174,182 100,108" fill="none" stroke="#34d399" stroke-width="3"/>
-    <line x1="100" y1="182" x2="100" y2="204" stroke="#fde047" stroke-width="6"/>
-    <circle cx="88" cy="80" r="4" fill="#f43f5e"/><circle cx="114" cy="86" r="4" fill="#38bdf8"/>
-    <circle cx="72" cy="124" r="4" fill="#fde047"/><circle cx="105" cy="118" r="4" fill="#f43f5e"/>
-    <circle cx="130" cy="130" r="4" fill="#38bdf8"/><circle cx="62" cy="166" r="4" fill="#38bdf8"/>
-    <circle cx="100" cy="160" r="4" fill="#fde047"/><circle cx="138" cy="168" r="4" fill="#f43f5e"/>
-  </svg>
-  <div class="gifts">
-    <div class="gift" onclick="showGift('Paz','Que reine la armonía en tu mente, tu corazón y tu hogar.')">🎁<span>Paz</span></div>
-    <div class="gift" onclick="showGift('Amor','El regalo más valioso que podemos dar y recibir.')">🎁<span>Amor</span></div>
-    <div class="gift" onclick="showGift('Bendiciones','Que cada día del próximo año llegue acompañado de luz y gracia.')">🎁<span>Bendiciones</span></div>
-    <div class="gift" onclick="showGift('Unión','Porque celebrar juntos hace que todo brille el doble.')">🎁<span>Unión</span></div>
-    <div class="gift" onclick="showGift('Fe','Para creer siempre en los buenos momentos que están por venir.')">🎁<span>Fe</span></div>
-    <div class="gift" onclick="showGift('Felicidad','Que llegue sin envoltura y se quede para siempre.')">🎁<span>Felicidad</span></div>
+  <p class="subtitle">Toca cada regalo al pie del árbol para descubrir tu deseo</p>
+  <div class="tree-wrap">
+    <svg viewBox="0 0 200 220" width="100%">
+      <polygon class="star" points="100,8 106,24 123,24 109,34 114,50 100,40 86,50 91,34 77,24 94,24" fill="#ffd700"/>
+      <polygon points="100,32 55,95 145,95" fill="#14532d"/>
+      <polygon points="100,68 42,140 158,140" fill="#166534"/>
+      <polygon points="100,108 28,185 172,185" fill="#15803d"/>
+      <rect x="88" y="185" width="24" height="28" fill="#5c3a21"/>
+      <circle cx="85" cy="78" r="5" fill="#f5d76e"/><circle cx="115" cy="84" r="5" fill="#e11d48"/>
+      <circle cx="72" cy="122" r="5" fill="#38bdf8"/><circle cx="105" cy="115" r="5" fill="#f5d76e"/>
+      <circle cx="128" cy="128" r="5" fill="#e11d48"/><circle cx="62" cy="164" r="5" fill="#f5d76e"/>
+      <circle cx="98" cy="158" r="5" fill="#e11d48"/><circle cx="136" cy="168" r="5" fill="#38bdf8"/>
+    </svg>
   </div>
-  <div class="msg">
-    Más allá de las luces y los adornos, la verdadera belleza de la Navidad está en el amor que compartimos y la paz que llevamos dentro. Que esta fecha una aún más nuestros corazones y nos llene de esperanza para todo lo bueno que viene. ¡Feliz Navidad!
+  <div class="gifts">
+    <div class="gift" onclick="showGift('Paz','Que la calma abrace tu hogar y serene cada uno de tus días.')">🎁<span>Paz</span></div>
+    <div class="gift" onclick="showGift('Amor','Que el cariño sincero sea siempre el invitado principal en tu mesa.')">🎁<span>Amor</span></div>
+    <div class="gift" onclick="showGift('Bendiciones','Que la luz de esta noche multiplique lo bueno en tu vida y en tu familia.')">🎁<span>Bendiciones</span></div>
+    <div class="gift" onclick="showGift('Unión','Que nada sea más fuerte que el abrazo de quienes se quieren.')">🎁<span>Unión</span></div>
+    <div class="gift" onclick="showGift('Salud','Para seguir compartiendo risas, abrazos y nuevos comienzos.')">🎁<span>Salud</span></div>
+    <div class="gift" onclick="showGift('Esperanza','Que cada estrella de esta Navidad ilumine un sueño por cumplir.')">🎁<span>Esperanza</span></div>
+  </div>
+  <div class="message-box">
+    En esta Navidad, el verdadero regalo no está envuelto en papel, sino en el calor de estar unidos. Que la paz llene cada rincón de tu hogar, que el amor sane cualquier distancia y que la alegría de compartir hoy nos acompañe durante todo el año. ¡Feliz Navidad!
   </div>
   <div class="signature">Te desea la Flia Tarife Acevedo</div>
 </div>
 
 <div class="modal" id="modal" onclick="closeModal()">
-  <div class="modal-box" onclick="event.stopPropagation()">
+  <div class="modal-content" onclick="event.stopPropagation()">
     <h3 id="mTitle"></h3>
     <p id="mText"></p>
-    <button class="neon-btn" style="margin-top:0; padding:8px 22px;" onclick="closeModal()">Cerrar</button>
+    <button class="btn" onclick="closeModal()">Cerrar</button>
   </div>
 </div>
 
 <script>
+  const snow = document.getElementById('snow');
+  for (let i = 0; i < 35; i++) {
+    const f = document.createElement('div');
+    f.className = 'flake';
+    f.style.left = Math.random() * 100 + 'vw';
+    f.style.width = f.style.height = (Math.random() * 4 + 3) + 'px';
+    f.style.animationDuration = (Math.random() * 5 + 5) + 's';
+    f.style.animationDelay = Math.random() * 5 + 's';
+    snow.appendChild(f);
+  }
   function openCard() { document.getElementById('cover').style.display = 'none'; document.getElementById('card').style.display = 'block'; }
   function showGift(t, m) { document.getElementById('mTitle').textContent = t; document.getElementById('mText').textContent = m; document.getElementById('modal').style.display = 'flex'; }
   function closeModal() { document.getElementById('modal').style.display = 'none'; }
